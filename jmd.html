@@ -1,0 +1,1268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>JMD Boot House</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#fff;
+    color:#111;
+}
+
+/* ===== HEADER ===== */
+
+header{
+    width:100%;
+    background:#0d0d0d;
+    border-bottom:2px solid #ff6600;
+    position:sticky;
+    top:0;
+    z-index:999;
+}
+
+.container{
+    width:100%;
+    max-width:1250px;
+    margin:auto;
+    padding:0 20px;
+}
+
+.navbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:16px 0;
+    flex-wrap:wrap;
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    color:#fff;
+    text-decoration:none;
+    font-size:28px;
+    font-weight:700;
+}
+
+.logo i{
+    color:#ff6600;
+}
+
+.logo span{
+    color:#ff6600;
+}
+
+nav{
+    display:flex;
+    align-items:center;
+    gap:25px;
+    flex-wrap:wrap;
+}
+
+nav a{
+    text-decoration:none;
+    color:#fff;
+    font-size:15px;
+    transition:.3s;
+}
+
+nav a:hover{
+    color:#ff6600;
+}
+
+.nav-btn{
+    background:#ff6600;
+    color:#fff;
+    padding:12px 22px;
+    border-radius:50px;
+}
+
+.nav-btn:hover{
+    background:#e65c00;
+    color:#fff;
+}
+
+/* ===== HERO ===== */
+
+.hero{
+    position:relative;
+    width:100%;
+    min-height:70vh;
+    overflow:hidden;
+}
+
+.slider{
+    width:100%;
+    height:70vh;
+    position:relative;
+}
+
+.slides{
+    display:flex;
+    width:500%;
+    height:100%;
+    transition:1s;
+}
+
+.slide{
+    width:20%;
+    position:relative;
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+}
+
+.slide::before{
+    content:'';
+    position:absolute;
+    inset:0;
+    background:rgba(0,0,0,.45);
+}
+
+.slide1{
+    background-image:url('https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=1600');
+}
+
+.slide2{
+    background-image:url('https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?q=80&w=1600');
+}
+
+.slide3{
+    background-image:url('https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?q=80&w=1600');
+}
+
+.slide4{
+    background-image:url('https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?q=80&w=1600');
+}
+
+.slide5{
+    background-image:url('https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?q=80&w=1600');
+}
+
+.hero-content{
+    position:absolute;
+    top:50%;
+    left:8%;
+    transform:translateY(-50%);
+    z-index:5;
+    color:#fff;
+    max-width:550px;
+}
+
+.badge{
+    display:inline-block;
+    background:#dff5e7;
+    color:#1d7a3d;
+    padding:8px 16px;
+    border-radius:40px;
+    margin-bottom:15px;
+    font-size:13px;
+    font-weight:600;
+}
+
+.hero-content h1{
+    font-size:60px;
+    line-height:1.1;
+    margin-bottom:15px;
+    font-weight:800;
+}
+
+.hero-content h1 span{
+    color:#ff6600;
+}
+
+.hero-content p{
+    font-size:18px;
+    line-height:1.7;
+    margin-bottom:28px;
+    color:#f1f1f1;
+}
+
+.hero-btn{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    background:#ff6600;
+    color:#fff;
+    text-decoration:none;
+    padding:14px 30px;
+    border-radius:60px;
+    font-size:18px;
+    font-weight:600;
+    transition:.4s;
+}
+
+.hero-btn:hover{
+    background:#e65c00;
+    transform:translateY(-4px);
+}
+
+.dots{
+    position:absolute;
+    bottom:25px;
+    width:100%;
+    display:flex;
+    justify-content:center;
+    gap:12px;
+    z-index:20;
+}
+
+.dot{
+    width:13px;
+    height:13px;
+    border-radius:50%;
+    background:#fff;
+    opacity:.5;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.dot.active{
+    background:#ff6600;
+    opacity:1;
+}
+
+/* ===== FEATURES ===== */
+
+.features{
+    padding:70px 0;
+    background:#fff;
+}
+
+.section-subtitle{
+    text-align:center;
+    color:#ff6600;
+    text-transform:uppercase;
+    letter-spacing:3px;
+    font-weight:700;
+    margin-bottom:10px;
+}
+
+.section-title{
+    text-align:center;
+    font-size:44px;
+    margin-bottom:20px;
+}
+
+.section-title span{
+    color:#ff6600;
+}
+
+.section-desc{
+    text-align:center;
+    color:#666;
+    max-width:700px;
+    margin:auto;
+    margin-bottom:50px;
+    font-size:17px;
+}
+
+.feature-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+    gap:30px;
+}
+
+.feature-card{
+    text-align:center;
+    padding:35px 25px;
+    border-radius:20px;
+    transition:.4s;
+    border:1px solid #eee;
+}
+
+.feature-card:hover{
+    transform:translateY(-10px);
+    border-color:#ff6600;
+    box-shadow:0 10px 40px rgba(0,0,0,.08);
+}
+
+.feature-icon{
+    width:80px;
+    height:80px;
+    margin:auto;
+    margin-bottom:18px;
+    background:#fff2e9;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border-radius:50%;
+}
+
+.feature-icon i{
+    font-size:34px;
+    color:#ff6600;
+}
+
+.feature-card h3{
+    margin-bottom:10px;
+    font-size:22px;
+}
+
+.feature-card p{
+    color:#666;
+    line-height:1.7;
+}
+
+/* ===== CATEGORY ===== */
+
+.categories{
+    padding:70px 0;
+    background:#faf7f3;
+}
+
+.category-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+    gap:25px;
+}
+
+.category-card{
+    background:#fff;
+    border-radius:20px;
+    overflow:hidden;
+    transition:.4s;
+}
+
+.category-card:hover{
+    transform:translateY(-8px);
+    box-shadow:0 15px 40px rgba(0,0,0,.08);
+}
+
+.category-card img{
+    width:100%;
+    height:240px;
+    object-fit:cover;
+}
+
+.category-content{
+    padding:20px;
+}
+
+.category-content h3{
+    font-size:24px;
+    margin-bottom:8px;
+}
+
+.category-content a{
+    text-decoration:none;
+    color:#ff6600;
+    font-weight:600;
+}
+
+/* ===== PRODUCTS ===== */
+
+.products{
+    padding:70px 0;
+    background:#fff;
+}
+
+.product-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:30px;
+}
+
+.product-card{
+    border-radius:20px;
+    overflow:hidden;
+    border:1px solid #eee;
+    transition:.4s;
+}
+
+.product-card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 10px 40px rgba(0,0,0,.08);
+}
+
+.product-card img{
+    width:100%;
+    height:260px;
+    object-fit:cover;
+}
+
+.product-info{
+    padding:22px;
+}
+
+.product-info h3{
+    font-size:22px;
+    margin-bottom:10px;
+}
+
+.price{
+    font-size:26px;
+    color:#ff6600;
+    font-weight:700;
+    margin-bottom:18px;
+}
+
+.buy-btn{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:10px;
+    width:100%;
+    background:#25D366;
+    color:#fff;
+    text-decoration:none;
+    padding:12px;
+    border-radius:50px;
+    font-weight:600;
+}
+
+/* ===== CONTACT ===== */
+
+.contact{
+    padding:70px 0;
+    background:#111;
+    color:#fff;
+    text-align:center;
+}
+
+.contact-grid{
+    margin-top:40px;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+    gap:30px;
+}
+
+.contact-box{
+    background:#1b1b1b;
+    padding:30px 25px;
+    border-radius:18px;
+}
+
+.contact-box i{
+    font-size:34px;
+    color:#ff6600;
+    margin-bottom:12px;
+}
+
+.contact-box h4{
+    margin-bottom:10px;
+    font-size:20px;
+}
+
+/* ============================================================
+   ===== FOOTER - ROBOTEK STYLE =====
+   ============================================================ */
+
+.footer{
+    background:#0d0d0d;
+    color:#ccc;
+    padding:60px 0 30px;
+    border-top:2px solid #ff6600;
+}
+
+.footer-grid{
+    display:grid;
+    grid-template-columns:2fr 1fr 1fr 1fr;
+    gap:40px;
+    margin-bottom:40px;
+}
+
+.footer-brand h3{
+    color:#fff;
+    font-size:28px;
+    margin-bottom:15px;
+}
+
+.footer-brand h3 span{
+    color:#ff6600;
+}
+
+.footer-brand p{
+    color:#aaa;
+    font-size:15px;
+    line-height:1.8;
+    max-width:350px;
+}
+
+.footer-newsletter{
+    margin-top:20px;
+}
+
+.footer-newsletter p{
+    color:#aaa;
+    font-size:14px;
+    margin-bottom:12px;
+}
+
+.newsletter-form{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+}
+
+.newsletter-form input{
+    flex:1;
+    min-width:180px;
+    padding:12px 18px;
+    border-radius:50px;
+    border:1px solid #333;
+    background:#1a1a1a;
+    color:#fff;
+    font-size:14px;
+    outline:none;
+    transition:.3s;
+}
+
+.newsletter-form input:focus{
+    border-color:#ff6600;
+}
+
+.newsletter-form button{
+    background:#ff6600;
+    color:#fff;
+    border:none;
+    padding:12px 28px;
+    border-radius:50px;
+    font-weight:600;
+    cursor:pointer;
+    transition:.3s;
+    font-size:14px;
+}
+
+.newsletter-form button:hover{
+    background:#e65c00;
+}
+
+.footer h4{
+    color:#fff;
+    font-size:18px;
+    margin-bottom:18px;
+    font-weight:600;
+}
+
+.footer ul{
+    list-style:none;
+}
+
+.footer ul li{
+    margin-bottom:10px;
+}
+
+.footer ul li a{
+    color:#aaa;
+    text-decoration:none;
+    font-size:14px;
+    transition:.3s;
+}
+
+.footer ul li a:hover{
+    color:#ff6600;
+    padding-left:5px;
+}
+
+/* Social Icons */
+.social-icons{
+    display:flex;
+    flex-wrap:wrap;
+    gap:12px;
+    margin-top:15px;
+}
+
+.social-icons a{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    width:40px;
+    height:40px;
+    border-radius:50%;
+    background:#1a1a1a;
+    color:#aaa;
+    text-decoration:none;
+    transition:.3s;
+    font-size:18px;
+}
+
+.social-icons a:hover{
+    background:#ff6600;
+    color:#fff;
+    transform:translateY(-4px);
+}
+
+/* Footer Bottom */
+.footer-bottom{
+    border-top:1px solid #222;
+    padding-top:25px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:15px;
+}
+
+.footer-bottom p{
+    color:#666;
+    font-size:14px;
+}
+
+.footer-bottom p span{
+    color:#ff6600;
+}
+
+.footer-bottom-links{
+    display:flex;
+    flex-wrap:wrap;
+    gap:20px;
+}
+
+.footer-bottom-links a{
+    color:#666;
+    text-decoration:none;
+    font-size:13px;
+    transition:.3s;
+}
+
+.footer-bottom-links a:hover{
+    color:#ff6600;
+}
+
+/* ===== RESPONSIVE ===== */
+
+@media(max-width:992px){
+    .footer-grid{
+        grid-template-columns:1fr 1fr;
+        gap:30px;
+    }
+}
+
+@media(max-width:900px){
+
+.hero-content h1{
+    font-size:44px;
+}
+
+.hero-content p{
+    font-size:16px;
+}
+
+}
+
+@media(max-width:768px){
+
+.hero{
+    min-height:60vh;
+}
+
+.slider{
+    height:60vh;
+}
+
+.hero-content{
+    left:20px;
+    right:20px;
+    max-width:100%;
+}
+
+.hero-content h1{
+    font-size:36px;
+}
+
+.hero-content p{
+    font-size:15px;
+}
+
+.section-title{
+    font-size:30px;
+}
+
+nav{
+    justify-content:center;
+}
+
+.footer-grid{
+    grid-template-columns:1fr;
+    gap:30px;
+}
+
+.footer-bottom{
+    flex-direction:column;
+    text-align:center;
+}
+
+.footer-bottom-links{
+    justify-content:center;
+}
+
+}
+
+@media(max-width:500px){
+
+.hero{
+    min-height:50vh;
+}
+
+.slider{
+    height:50vh;
+}
+
+.hero-content h1{
+    font-size:28px;
+}
+
+.hero-btn{
+    width:100%;
+    justify-content:center;
+    font-size:15px;
+    padding:12px 20px;
+}
+
+.category-grid{
+    grid-template-columns:1fr;
+}
+
+.product-grid{
+    grid-template-columns:1fr;
+}
+
+.feature-grid{
+    grid-template-columns:1fr;
+}
+
+.dots{
+    bottom:12px;
+}
+
+.dot{
+    width:10px;
+    height:10px;
+}
+
+.newsletter-form input{
+    min-width:100%;
+}
+
+.newsletter-form button{
+    width:100%;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ===== HEADER ===== -->
+
+<header>
+
+<div class="container">
+
+<div class="navbar">
+
+<a href="#" class="logo">
+<i class="fas fa-shoe-prints"></i>
+JMD <span>Boot House</span>
+</a>
+
+<nav>
+<a href="#">Home</a>
+<a href="#categories">Categories</a>
+<a href="#products">Products</a>
+<a href="#contact">Contact</a>
+
+<a href="https://wa.me/919671962447" class="nav-btn">
+<i class="fab fa-whatsapp"></i>
+Shop on WhatsApp
+</a>
+</nav>
+
+</div>
+
+</div>
+
+</header>
+
+<!-- ===== HERO ===== -->
+
+<section class="hero">
+
+<div class="slider">
+
+<div class="slides" id="slides">
+
+<div class="slide slide1"></div>
+<div class="slide slide2"></div>
+<div class="slide slide3"></div>
+<div class="slide slide4"></div>
+<div class="slide slide5"></div>
+
+</div>
+
+<div class="hero-content">
+
+<div class="badge">
+⭐ Trusted by 1000+ Customers
+</div>
+
+<h1>
+Premium Footwear <br>
+for <span>Every Step</span>
+</h1>
+
+<p>
+Quality meets style — designed for comfort,
+built to last. From casual sneakers to formal shoes,
+find your perfect pair.
+</p>
+
+<a href="https://wa.me/919671962447" class="hero-btn">
+<i class="fab fa-whatsapp"></i>
+Shop on WhatsApp
+</a>
+
+</div>
+
+<div class="dots">
+<div class="dot active"></div>
+<div class="dot"></div>
+<div class="dot"></div>
+<div class="dot"></div>
+<div class="dot"></div>
+</div>
+
+</div>
+
+</section>
+
+<!-- ===== FEATURES ===== -->
+
+<section class="features">
+
+<div class="container">
+
+<div class="section-subtitle">
+WHY CHOOSE US
+</div>
+
+<h2 class="section-title">
+Quality You Can <span>Trust</span>
+</h2>
+
+<p class="section-desc">
+We bring you premium quality footwear with stylish designs and affordable pricing.
+</p>
+
+<div class="feature-grid">
+
+<div class="feature-card">
+
+<div class="feature-icon">
+<i class="fas fa-shield-alt"></i>
+</div>
+
+<h3>Premium Quality</h3>
+
+<p>
+Carefully selected premium materials for durability and comfort.
+</p>
+
+</div>
+
+<div class="feature-card">
+
+<div class="feature-icon">
+<i class="fas fa-truck"></i>
+</div>
+
+<h3>Fast Delivery</h3>
+
+<p>
+Quick and secure delivery at your doorstep every time.
+</p>
+
+</div>
+
+<div class="feature-card">
+
+<div class="feature-icon">
+<i class="fas fa-headset"></i>
+</div>
+
+<h3>24/7 Support</h3>
+
+<p>
+Our support team is always available for your help.
+</p>
+
+</div>
+
+<div class="feature-card">
+
+<div class="feature-icon">
+<i class="fas fa-medal"></i>
+</div>
+
+<h3>100% Original</h3>
+
+<p>
+Guaranteed original products from trusted brands.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ===== CATEGORIES ===== -->
+
+<section class="categories" id="categories">
+
+<div class="container">
+
+<div class="section-subtitle">
+SHOP BY CATEGORY
+</div>
+
+<h2 class="section-title">
+Featured <span>Categories</span>
+</h2>
+
+<p class="section-desc">
+Explore our latest premium collections.
+</p>
+
+<div class="category-grid">
+
+<div class="category-card">
+
+<img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=900">
+
+<div class="category-content">
+<h3>Men Shoes</h3>
+<a href="#">Explore Collection →</a>
+</div>
+
+</div>
+
+<div class="category-card">
+
+<img src="https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?q=80&w=900">
+
+<div class="category-content">
+<h3>Women Shoes</h3>
+<a href="#">Explore Collection →</a>
+</div>
+
+</div>
+
+<div class="category-card">
+
+<img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?q=80&w=900">
+
+<div class="category-content">
+<h3>Fashion Wear</h3>
+<a href="#">Explore Collection →</a>
+</div>
+
+</div>
+
+<div class="category-card">
+
+<img src="https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?q=80&w=900">
+
+<div class="category-content">
+<h3>Formal Shoes</h3>
+<a href="#">Explore Collection →</a>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ===== PRODUCTS ===== -->
+
+<section class="products" id="products">
+
+<div class="container">
+
+<div class="section-subtitle">
+TRENDING PRODUCTS
+</div>
+
+<h2 class="section-title">
+Best <span>Sellers</span>
+</h2>
+
+<p class="section-desc">
+Most popular products this week.
+</p>
+
+<div class="product-grid">
+
+<div class="product-card">
+
+<img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=900">
+
+<div class="product-info">
+
+<h3>Nike Running Shoes</h3>
+
+<div class="price">
+₹1,999
+</div>
+
+<a href="https://wa.me/919671962447" class="buy-btn">
+<i class="fab fa-whatsapp"></i>
+Buy on WhatsApp
+</a>
+
+</div>
+
+</div>
+
+<div class="product-card">
+
+<img src="https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?q=80&w=900">
+
+<div class="product-info">
+
+<h3>Premium Sneakers</h3>
+
+<div class="price">
+₹2,499
+</div>
+
+<a href="https://wa.me/919671962447" class="buy-btn">
+<i class="fab fa-whatsapp"></i>
+Buy on WhatsApp
+</a>
+
+</div>
+
+</div>
+
+<div class="product-card">
+
+<img src="https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?q=80&w=900">
+
+<div class="product-info">
+
+<h3>Formal Leather Shoes</h3>
+
+<div class="price">
+₹3,499
+</div>
+
+<a href="https://wa.me/919671962447" class="buy-btn">
+<i class="fab fa-whatsapp"></i>
+Buy on WhatsApp
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ===== CONTACT ===== -->
+
+<section class="contact" id="contact">
+
+<div class="container">
+
+<div class="section-subtitle">
+CONTACT US
+</div>
+
+<h2 class="section-title">
+Get In <span>Touch</span>
+</h2>
+
+<div class="contact-grid">
+
+<div class="contact-box">
+<i class="fas fa-location-dot"></i>
+<h4>Address</h4>
+<p>Annawan Bazar Near Shiv Baba Dham</p>
+</div>
+
+<div class="contact-box">
+<i class="fas fa-phone"></i>
+<h4>Phone</h4>
+<p>+91 9671962447</p>
+</div>
+
+<div class="contact-box">
+<i class="fab fa-whatsapp"></i>
+<h4>WhatsApp</h4>
+<p>+91 9671962447</p>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ============================================================
+     ===== FOOTER - ROBOTEK STYLE =====
+     ============================================================ -->
+
+<footer class="footer">
+
+<div class="container">
+
+<div class="footer-grid">
+
+<!-- Brand + Newsletter -->
+<div class="footer-brand">
+    <h3>JMD <span>Boot House</span></h3>
+    <p>Premium footwear for every step. Quality meets style — designed for comfort, built to last.</p>
+
+    <div class="footer-newsletter">
+        <p><i class="fas fa-envelope" style="color:#ff6600;margin-right:8px;"></i> Be the First Who Know Our Special Offers!</p>
+        <div class="newsletter-form">
+            <input type="email" placeholder="Your Email Address">
+            <button>Subscribe</button>
+        </div>
+    </div>
+
+    <!-- Social Icons -->
+    <div class="social-icons">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#"><i class="fab fa-youtube"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-whatsapp"></i></a>
+        <a href="#"><i class="fab fa-telegram"></i></a>
+        <a href="#"><i class="fab fa-snapchat"></i></a>
+        <a href="#"><i class="fab fa-reddit-alien"></i></a>
+        <a href="#"><i class="fab fa-pinterest-p"></i></a>
+    </div>
+</div>
+
+<!-- Support -->
+<div>
+    <h4>Support</h4>
+    <ul>
+        <li><a href="#">Product Support</a></li>
+        <li><a href="#">Track Your Order</a></li>
+        <li><a href="#">Cancel Order</a></li>
+        <li><a href="#">Terms of Use</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Shipping Policy</a></li>
+    </ul>
+</div>
+
+<!-- About -->
+<div>
+    <h4>About</h4>
+    <ul>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Our Story</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="#">Categories</a></li>
+    </ul>
+</div>
+
+<!-- More -->
+<div>
+    <h4>More</h4>
+    <ul>
+        <li><a href="#">JMD Pro</a></li>
+        <li><a href="#">Corporate Orders</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Contact</a></li>
+    </ul>
+</div>
+
+</div>
+
+<!-- Footer Bottom -->
+<div class="footer-bottom">
+    <p>© 2026 <span>JMD Boot House</span>. All Rights Reserved. Registered as JMD Boot House</p>
+    <div class="footer-bottom-links">
+        <a href="#">Product Support</a>
+        <a href="#">Track Your Order</a>
+        <a href="#">Cancel Order</a>
+        <a href="#">Terms of Use</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Shipping Policy</a>
+    </div>
+</div>
+
+</div>
+
+</footer>
+
+<script>
+
+let index = 0;
+
+const slides = document.getElementById('slides');
+
+const dots = document.querySelectorAll('.dot');
+
+function showSlide(){
+
+    slides.style.transform = `translateX(-${index * 20}%)`;
+
+    dots.forEach(dot=>{
+        dot.classList.remove('active');
+    });
+
+    dots[index].classList.add('active');
+}
+
+setInterval(()=>{
+
+    index++;
+
+    if(index > 4){
+        index = 0;
+    }
+
+    showSlide();
+
+},3000);
+
+dots.forEach((dot,i)=>{
+
+    dot.addEventListener('click',()=>{
+
+        index = i;
+
+        showSlide();
+
+    });
+
+});
+
+</script>
+
+</body>
+</html>
